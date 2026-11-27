@@ -11,6 +11,7 @@ function HomePage() {
   return (
     <section>
       <h2 className="section-title">Choose a vendor</h2>
+      {vendors.length === 0 && <p className="muted">No shops yet. Vendors add their shop from “My Shop”.</p>}
       <div className="vendor-grid">
         {vendors.map((vendor) => (
           <VendorCard key={vendor.id} vendor={vendor} />

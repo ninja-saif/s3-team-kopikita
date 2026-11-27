@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage.jsx'
 import VendorPage from './pages/VendorPage.jsx'
 import CartPage from './pages/CartPage.jsx'
 import OrdersPage from './pages/OrdersPage.jsx'
+import SeedPage from './pages/SeedPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
@@ -26,6 +27,8 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                {/* Vendors/admins only (the page checks the role) */}
+                <Route path="seed" element={<SeedPage />} />
               </Route>
               <Route path="*" element={<NotFoundPage />} />
             </Route>
