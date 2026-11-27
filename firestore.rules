@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Shared helpers (Setup lead owns this block) ──
+    function signedIn() {
+      return request.auth != null;
+    }
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    function isAdmin() {
+      return signedIn() && userRole() == 'admin';
+    }
+    function isVendor() {
+      return signedIn() && userRole() == 'vendor';
+    }
+
+    // ── Users: each person reads their own profile; only an admin changes roles ──
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'student';
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.role == resource.data.role);
+      allow delete: if false;
+    }
+
+    // ── Shops and menus (Setup lead owns this block) ──
+    // A vendor creates/edits only shops whose ownerUid is their own uid.
+    // getAfter() lets the seed page create a shop and its menu in one batch.
+    match /vendors/{vendorId} {
+      allow read: if true;
+            allow create: if (isVendor() || isAdmin()) && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if isAdmin()
+        || (isVendor() && resource.data.ownerUid == request.auth.uid
+            && request.resource.data.ownerUid == request.auth.uid);
+      allow delete: if isAdmin()
+        || (isVendor() && resource.data.ownerUid == request.auth.uid);
+
+      match /menu/{itemId} {
+        allow read: if true;
+        allow write: if isAdmin()
+          || (isVendor()
+              && getAfter(/databases/$(database)/documents/vendors/$(vendorId)).data.ownerUid == request.auth.uid);
+      }
+    }
+
+    // ── Feature blocks go below, one per member, each under its own comment header ──
+    // Example: // ── Feature: Ratings · owner 2416969 ──
+    // Anything not matched above is denied by default.
+  }
+}

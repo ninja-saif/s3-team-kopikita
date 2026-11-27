@@ -8,22 +8,66 @@ import {
   onAuthStateChanged,
   updateProfile,
 } from 'firebase/auth'
-import { auth } from '../firebase.js'
+import { doc, getDoc, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore'
+import { auth, db } from '../firebase.js'
 import { AuthContext } from './auth-context.js'
 
-// AuthProvider keeps the signed-in user in state and shares it, like CartProvider does for the cart.
+// AuthProvider keeps the signed-in user AND their app role in state and shares them.
+// Role lives in Firestore at users/{uid}.role: 'student' (default), 'vendor' or 'admin'.
+// New accounts always start as 'student'; only an admin can change a role (see firestore.rules).
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(true) // true until Firebase tells us who is signed in
+  const [role, setRole] = useState(null)
+  const [loading, setLoading] = useState(true) // true until we know who is signed in AND their role
 
   useEffect(() => {
-    // onAuthStateChanged fires once on load and again on every sign-in or sign-out.
-    // It returns an unsubscribe function, which is exactly what an effect cleanup needs.
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+    let unsubscribeProfile = null
+    let latest = 0 // ignore results from an older sign-in
+
+    const unsubscribeAuth = onAuthStateChanged(auth, async (firebaseUser) => {
+      const mine = ++latest
+      if (unsubscribeProfile) {
+        unsubscribeProfile()
+        unsubscribeProfile = null
+      }
       setUser(firebaseUser)
-      setLoading(false)
+
+      if (!firebaseUser) {
+        setRole(null)
+        setLoading(false)
+        return
+      }
+
+      const ref = doc(db, 'users', firebaseUser.uid)
+      try {
+        const snap = await getDoc(ref)
+        if (!snap.exists()) {
+          await setDoc(ref, { email: firebaseUser.email, role: 'student', createdAt: serverTimestamp() })
+        }
+      } catch (err) {
+        console.error('Could not create the user profile:', err)
+      }
+      if (mine !== latest) return
+
+      // Live listener so a role change (admin makes you a vendor) shows up without logging out.
+      unsubscribeProfile = onSnapshot(
+        ref,
+        (profile) => {
+          setRole(profile.data()?.role ?? 'student')
+          setLoading(false)
+        },
+        (err) => {
+          console.error('Could not read the user profile:', err)
+          setRole('student')
+          setLoading(false)
+        },
+      )
     })
-    return unsubscribe
+
+    return () => {
+      unsubscribeAuth()
+      if (unsubscribeProfile) unsubscribeProfile()
+    }
   }, [])
 
   async function register(name, email, password) {
@@ -44,6 +88,6 @@ export function AuthProvider({ children }) {
     return signOut(auth)
   }
 
-  const value = { user, loading, register, login, loginWithGoogle, logout }
+  const value = { user, role, loading, register, login, loginWithGoogle, logout }
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
