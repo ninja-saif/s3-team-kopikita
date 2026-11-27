@@ -28,7 +28,7 @@ function VendorPage() {
       <p><Link to="/">← All vendors</Link></p>
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
-      <MenuList items={menu} />
+      <MenuList items={menu} vendor={vendor} />
     </section>
   )
 }

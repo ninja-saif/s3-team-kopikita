@@ -1,0 +1,23 @@
+/* Feature: Favourites · Owner: 2415455 */
+.menu-card { position: relative; }
+.fav-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #b3261e;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+.fav-btn.active { background: #fdecea; }
+.fav-btn:disabled { opacity: 0.6; cursor: wait; }
+.fav-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.fav-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.fav-row .btn { margin-top: 0; }
+.fav-actions { display: flex; gap: 0.5rem; align-items: center; }

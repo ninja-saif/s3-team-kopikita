@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route } from 'react-router'
 import { AuthProvider } from './context/AuthProvider.jsx'
 import { CartProvider } from './context/CartProvider.jsx'
+import { FavouritesProvider } from './features/favourites/FavouritesProvider.jsx' // Favourites · 2415455
+import FavouritesPage from './features/favourites/FavouritesPage.jsx' // Favourites · 2415455
 import Layout from './components/Layout.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import HomePage from './pages/HomePage.jsx'
@@ -16,6 +18,7 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <FavouritesProvider>{/* Favourites · 2415455 */}
         <CartProvider>
           <Routes>
             <Route element={<Layout />}>
@@ -29,11 +32,13 @@ function App() {
                 <Route path="orders" element={<OrdersPage />} />
                 {/* Vendors/admins only (the page checks the role) */}
                 <Route path="seed" element={<SeedPage />} />
+                <Route path="favourites" element={<FavouritesPage />} />{/* Favourites · 2415455 */}
               </Route>
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
         </CartProvider>
+        </FavouritesProvider>
       </AuthProvider>
     </BrowserRouter>
   )

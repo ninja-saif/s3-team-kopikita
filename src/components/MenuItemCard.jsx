@@ -1,7 +1,10 @@
+import FavouriteButton from '../features/favourites/FavouriteButton.jsx' // Favourites · 2415455
+
 // MenuItemCard gets one item through props and reports clicks upward through onAdd.
-function MenuItemCard({ item, onAdd }) {
+function MenuItemCard({ item, vendor, onAdd }) {
   return (
     <article className="card menu-card">
+      <FavouriteButton item={item} vendor={vendor} />{/* Favourites · 2415455 */}
       <div className="thumb" aria-hidden="true">
         {item.name.charAt(0)}
       </div>

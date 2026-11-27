@@ -32,7 +32,7 @@ service cloud.firestore {
     // getAfter() lets the seed page create a shop and its menu in one batch.
     match /vendors/{vendorId} {
       allow read: if true;
-            allow create: if (isVendor() || isAdmin()) && request.resource.data.ownerUid == request.auth.uid;
+      allow create: if (isVendor() || isAdmin()) && request.resource.data.ownerUid == request.auth.uid;
       allow update: if isAdmin()
         || (isVendor() && resource.data.ownerUid == request.auth.uid
             && request.resource.data.ownerUid == request.auth.uid);
@@ -45,6 +45,18 @@ service cloud.firestore {
           || (isVendor()
               && getAfter(/databases/$(database)/documents/vendors/$(vendorId)).data.ownerUid == request.auth.uid);
       }
+    }
+
+    // ── Feature: Favourites · owner 2415455 ──
+    // Only the signed-in owner reads or changes their own favourites (private to each student).
+    // create/update must carry the fields the Favourites page needs, with the right types.
+    match /users/{uid}/favourites/{favId} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.vendorId is string
+        && request.resource.data.itemId is string
+        && request.resource.data.name is string
+        && request.resource.data.price is number;
     }
 
     // ── Feature blocks go below, one per member, each under its own comment header ──
