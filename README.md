@@ -1,17 +1,45 @@
-# KopiKita — BICS 3301 CampusEats Group Project
+# s3-team-kopikita · Section 3 · Group <n>
+KopiKita (CampusEats for IIUM): one app, every member's shop.
+Live: https://s3-team-kopikita.web.app
 
-Section 3 · Setup lead: Insan Ali Saiful Ali (2415455)
+## Members
+| Matric  | Role       | Shop                | Feature             | Branch             | Folder                    |
+|---------|------------|---------------------|---------------------|--------------------|---------------------------|
+| 2415455 | Setup lead | Aizen               | Favourites          | feature-favourites | src/features/favourites   |
+| 2416969 | Member     | Pak Wazz Nasi Lemak | Ratings and reviews | feature-ratings    | src/features/ratings      |
+| 2411067 | Member     | Warung rezki        | Surplus food share  | feature-surplus    | src/features/surplus      |
 
-Live URL: https://s3-team-kopikita.web.app (live from v1.0)
+## Features
+| Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
+|---------|----------------------------------|----------------|----------------|------------------|
+| Favourites | Students reorder their usual items quickly | /favourites, heart on menu items | users/{uid}/favourites | to be decided in Week 12 |
+| Ratings and reviews | Students can't tell which stall is good | to be filled by 2416969 | reviews | to be filled by 2416969 |
+| Surplus food share | Food left at closing time is wasted | to be filled by 2411067 | surplus | to be filled by 2411067 |
 
-| Matric | Name | Shop | Feature | Branch | Folder |
-|---|---|---|---|---|---|
-| 2415455 | Insan Ali Saiful Ali | Aizen | Favourites | feature-favourites | src/features/favourites/ |
-| 2416969 | Adam Fawwaz | Pak Wazz Nasi Lemak | Ratings and reviews | feature-ratings | src/features/ratings/ |
-| 2411067 | Shin | Warung rezki | Surplus food share | feature-surplus | src/features/surplus/ |
+## Run it
+1. git clone https://github.com/ninja-saif/s3-team-kopikita.git && cd s3-team-kopikita
+2. npm install
+3. Create .env.local with the VITE_FIREBASE_* keys (from the group chat, never on GitHub)
+4. npm run dev
 
-## Run
+## Add your shop
+Branch shop-<matric>, add your shop and menu to public/api/vendors.json (every id starts with your matric), open a pull request. After it is merged the Setup lead seeds it at /seed.
 
-    npm install
-    # create .env.local with the group's VITE_FIREBASE_* keys (never commit it)
-    npm run dev
+## Test accounts (for the demo; passwords shared privately)
+| Role    | Email                  |
+|---------|------------------------|
+| Admin   | <fill in>              |
+| Vendor  | <fill in, one per member> |
+| Student | <fill in>              |
+
+## Tech
+React 19 + Vite · React Router · Context API · Firebase Auth, Firestore, Hosting · vite-plugin-pwa (Workbox, from v1.1)
+
+## Releases
+- v1.0 (13 Dec): every shop + every feature (screen, data, rule)
+- v1.1 (27 Dec): installable, every feature works offline
+
+## AI use
+See AI_USAGE.md (each member logs their own entries under their matric).
+
+<!-- Matric numbers and test emails only: no names, phone numbers, real emails or passwords. -->
