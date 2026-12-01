@@ -64,7 +64,11 @@ service cloud.firestore {
         && request.resource.data.price is number;
     }
 
-    // ── Ratings · owner 2416969 ──
+    // ── Feature blocks go below, one per member, each under its own comment header ──
+    // Example: // ── Feature: Ratings · owner 2416969 ──
+    // Anything not matched above is denied by default.
+
+    // ── Feature: Ratings · owner 2416969 ──
     // reviews/{vendorId_uid}: anyone reads; a signed-in student writes only their own review.
     // The doc id must be vendorId + '_' + their uid, so there is one review per student per shop.
     // A vendor can't review their own shop. A student may delete their own review (and nobody else's).
@@ -78,16 +82,15 @@ service cloud.firestore {
           && r.text is string && r.text.size() <= 300
           && r.studentName is string && r.studentName.size() <= 40
           && r.createdAt == request.time
-          && get(/databases/$(database)/documents/vendors/$(r.vendorId)).data.ownerUid != request.auth.uid;
+          && exists(/databases/$(database)/documents/vendors/$(r.vendorId))
+          // A seeded shop may have no owner yet; otherwise the owner can't review it.
+          && (!('ownerUid' in get(/databases/$(database)/documents/vendors/$(r.vendorId)).data)
+              || shopOwner(r.vendorId) != request.auth.uid);
       }
       allow read: if true;
       allow create: if signedIn() && validReview();
       allow update: if signedIn() && resource.data.studentUid == request.auth.uid && validReview();
       allow delete: if signedIn() && resource.data.studentUid == request.auth.uid;
     }
-
-    // ── Feature blocks go below, one per member, each under its own comment header ──
-    // Example: // ── Feature: Ratings · owner 2416969 ──
-    // Anything not matched above is denied by default.
   }
 }

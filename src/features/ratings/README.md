@@ -8,7 +8,7 @@ Students give a shop 1–5 stars and a short review. Everyone sees the average a
 |---|---|
 | Screen | `RatingsSection.jsx` (on `VendorPage`), `ReviewForm.jsx`, `Stars.jsx` |
 | Data | `reviews/{vendorId}_{uid}`: vendorId, studentUid, studentName, rating (1–5), text (≤ 300), createdAt (server time). Live list from `useReviews.js` (onSnapshot). |
-| Rule | `firestore.rules`, block `// ── Ratings · owner 2416969 ──` |
+| Rule | `firestore.rules`, block `// ── Feature: Ratings · owner 2416969 ──` (uses `shopOwner()`) |
 | Offline | v1.1, see TODO below |
 
 Who sees what: guests see reviews and a "Log in" link; a signed-in student sees the form (or "Edit your review"); the shop's own vendor sees reviews but no form.
