@@ -16,5 +16,22 @@
       { "id": "2415455-my-8", "name": "Iced Lemon Tea", "category": "Drinks", "price": 4, "description": "Black tea with fresh lemon", "available": true },
       { "id": "2415455-my-9", "name": "Bloody Mary", "category": "Drinks", "price": 6, "description": "Rich honey caramel hot milk", "available": false }
     ]
+  },
+  {
+    "id": "2416969-kedai-ayam-gunting",
+    "name": "Kedai Ayam Gunting",
+    "location": "Mahallah Zubair",
+    "openHours": "11:00 am - 11:00 pm",
+    "isOpen": true,
+    "menu": [
+      { "id": "2416969-ayam-gunting-original", "name": "Ayam Gunting Original", "category": "Chicken", "price": 8, "description": "Crispy fried chicken cut into bite-size pieces, with chilli sauce", "available": true },
+      { "id": "2416969-nasi-ayam-gunting", "name": "Nasi Ayam Gunting", "category": "Rice", "price": 9.5, "description": "White rice with ayam gunting, cucumber and sambal", "available": true },
+      { "id": "2416969-ayam-cheese", "name": "Ayam Cheese", "category": "Chicken", "price": 10, "description": "Ayam gunting topped with melted cheese sauce", "available": true },
+      { "id": "2416969-sosej-gunting", "name": "Sosej Gunting", "category": "Sides", "price": 5, "description": "Fried sausage cut into bite-size pieces, with chilli sauce", "available": false },
+      { "id": "2416969-ayam-gepuk-gajus", "name": "Ayam Gepuk Gajus", "category": "Chicken", "price": 16, "description": "Spiced fried chicken smashed with sambal gajus, a creamy cashew chilli sambal", "available": true },
+      { "id": "2416969-ayam-geprek", "name": "Ayam Geprek", "category": "Chicken", "price": 15, "description": "Crispy battered chicken smashed into fresh, fiery chilli sambal", "available": true },
+      { "id": "2416969-nasi-ayam-pop", "name": "Nasi Ayam Pop", "category": "Rice", "price": 17, "description": "Padang-style ayam pop, boiled in spices then lightly fried so it stays pale and tender, with rice and sambal", "available": true },
+      { "id": "2416969-pizza-gepuk", "name": "Pizza Gepuk", "category": "Pizza", "price": 20, "description": "Pizza topped with smashed ayam gepuk, sambal and melted cheese", "available": true }
+    ]
   }
 ]
