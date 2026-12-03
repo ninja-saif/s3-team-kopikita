@@ -15,6 +15,10 @@ service cloud.firestore {
     function isVendor() {
       return signedIn() && userRole() == 'vendor';
     }
+    // The uid of the account that owns a shop. Feature rules use this, never a hard-coded uid.
+    function shopOwner(shopId) {
+      return get(/databases/$(database)/documents/vendors/$(shopId)).data.ownerUid;
+    }
 
     // ── Users: each person reads their own profile; only an admin changes roles ──
     match /users/{uid} {
@@ -28,11 +32,12 @@ service cloud.firestore {
     }
 
     // ── Shops and menus (Setup lead owns this block) ──
-    // A vendor creates/edits only shops whose ownerUid is their own uid.
+    // Shops are seeded by the admin from public/api/vendors.json; a vendor edits only their own shop.
     // getAfter() lets the seed page create a shop and its menu in one batch.
     match /vendors/{vendorId} {
       allow read: if true;
-      allow create: if (isVendor() || isAdmin()) && request.resource.data.ownerUid == request.auth.uid;
+      allow create: if isAdmin()
+        || (isVendor() && request.resource.data.ownerUid == request.auth.uid);
       allow update: if isAdmin()
         || (isVendor() && resource.data.ownerUid == request.auth.uid
             && request.resource.data.ownerUid == request.auth.uid);

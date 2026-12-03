@@ -1,0 +1,20 @@
+[
+  {
+    "id": "2415455-aizen",
+    "name": "Aizen",
+    "location": "Petronas Twin Tower, KLCC, Ground Floor",
+    "openHours": "9:00 am - 9:00 pm",
+    "isOpen": true,
+    "menu": [
+      { "id": "2415455-my-1", "name": "Carbonara", "category": "Pasta", "price": 15, "description": "Italian spaghetti with creamy parmigiano cheese", "available": true, "popular": true },
+      { "id": "2415455-my-2", "name": "Aglio e Olio", "category": "Pasta", "price": 13, "description": "Spaghetti with garlic, chilli flakes and olive oil", "available": true },
+      { "id": "2415455-my-3", "name": "Beef Bolognese", "category": "Pasta", "price": 16, "description": "Slow-cooked beef ragu on spaghetti", "available": true },
+      { "id": "2415455-my-4", "name": "Triple Trouble", "category": "Burger", "price": 21, "description": "Triple patty smash burger with special house sauce", "available": true, "popular": true, "special": true, "specialUntil": "21:00" },
+      { "id": "2415455-my-5", "name": "Classic Smash", "category": "Burger", "price": 14, "description": "Double smash patty with cheddar and pickles", "available": true },
+      { "id": "2415455-my-6", "name": "Truffle Fries", "category": "Sides", "price": 9, "description": "Crispy fries with truffle salt and parmesan", "available": true },
+      { "id": "2415455-my-7", "name": "Garlic Bread", "category": "Sides", "price": 6, "description": "Toasted garlic butter baguette", "available": true },
+      { "id": "2415455-my-8", "name": "Iced Lemon Tea", "category": "Drinks", "price": 4, "description": "Black tea with fresh lemon", "available": true },
+      { "id": "2415455-my-9", "name": "Bloody Mary", "category": "Drinks", "price": 6, "description": "Rich honey caramel hot milk", "available": false }
+    ]
+  }
+]
