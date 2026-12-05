@@ -16,5 +16,24 @@
       { "id": "2415455-my-8", "name": "Iced Lemon Tea", "category": "Drinks", "price": 4, "description": "Black tea with fresh lemon", "available": true },
       { "id": "2415455-my-9", "name": "Bloody Mary", "category": "Drinks", "price": 6, "description": "Rich honey caramel hot milk", "available": false }
     ]
-  }
+  },
+  
+  {
+  "id": "2411067-bab-al-yaman",
+  "name": "Bab Al-Yaman",
+  "location": "Mahallah Faruq, Block B",
+  "openHours": "10:00 am - 10:00 pm",
+  "isOpen": true,
+  "menu": [
+    { "id": "2411067-m1", "name": "Nasi Mandi Ayam", "category": "Rice", "price": 11.0, "description": "Smoky roasted chicken on spiced mandi rice", "available": true },
+    { "id": "2411067-m2", "name": "Nasi Mandi Kambing", "category": "Rice", "price": 12.0, "description": "Tender lamb on fragrant mandi rice", "available": true },
+    { "id": "2411067-m3", "name": "Nasi Kabsa Ayam", "category": "Rice", "price": 10.5, "description": "Spiced chicken rice with tomato sauce", "available": true },
+    { "id": "2411067-m4", "name": "Chicken Shawarma", "category": "Wraps", "price": 7.0, "description": "Grilled chicken, garlic sauce and pickles in a wrap", "available": true },
+    { "id": "2411067-m5", "name": "Beef Shawarma", "category": "Wraps", "price": 8.0, "description": "Sliced beef, tahini sauce and salad in a wrap", "available": true },
+    { "id": "2411067-m6", "name": "Mutabbaq Daging", "category": "Snacks", "price": 8.5, "description": "Crispy folded pancake stuffed with minced beef", "available": true },
+    { "id": "2411067-m7", "name": "Hummus with Roti", "category": "Snacks", "price": 6.5, "description": "Creamy chickpea dip with warm bread", "available": true },
+    { "id": "2411067-m8", "name": "Shai Adeni", "category": "Drinks", "price": 3.0, "description": "Yemeni milk tea with cardamom", "available": true },
+    { "id": "2411067-m9", "name": "Lemon Mint", "category": "Drinks", "price": 4.0, "description": "Fresh lemon juice blended with mint", "available": true }
+  ]
+}
 ]
