@@ -13,7 +13,7 @@ Live: https://s3-team-kopikita.web.app
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 |---------|----------------------------------|----------------|----------------|------------------|
 | Favourites | Students reorder their usual items quickly | /favourites, heart on menu items | users/{uid}/favourites | to be decided in Week 12 |
-| Ratings and reviews | Students can't tell which stall is good | to be filled by 2416969 | reviews | to be filled by 2416969 |
+| Ratings and reviews | Students can't tell which stall is good | /vendor/:id (Ratings section under the menu) | reviews/{shopId_uid} | to be decided in Week 12 |
 | Surplus food share | Food left at closing time is wasted | to be filled by 2411067 | surplus | to be filled by 2411067 |
 
 ## Run it
