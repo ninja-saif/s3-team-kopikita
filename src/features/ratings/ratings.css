@@ -1,0 +1,21 @@
+/* Feature: Ratings and reviews · Owner: 2416969 */
+.ratings { margin-top: 2rem; }
+.rating-summary { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.stars { color: #e0a100; letter-spacing: 0.1em; }
+.stars-input { display: flex; gap: 0.2rem; }
+.star {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: #e0a100;
+  cursor: pointer;
+}
+.review-form { max-width: 32rem; margin: 1rem 0; }
+.review-form textarea { padding: 0.5rem; border: 1px solid #c5cbd3; border-radius: 8px; font: inherit; }
+.review-actions { display: flex; gap: 0.75rem; align-items: center; }
+.review-actions .btn { margin-top: 0; }
+.review-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+.review p { margin: 0.2rem 0; }
+.ratings .small { font-size: 0.85rem; }

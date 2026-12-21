@@ -7,14 +7,13 @@ Live: https://s3-team-kopikita.web.app
 |---------|------------|---------------------|---------------------|--------------------|---------------------------|
 | 2415455 | Setup lead | Aizen               | Favourites          | feature-favourites | src/features/favourites   |
 | 2416969 | Member     | Pak Wazz Nasi Lemak | Ratings and reviews | feature-ratings    | src/features/ratings      |
-| 2411067 | Member     | Bab Al-Yaman        | Surplus food share  | feature-surplus    | src/features/surplus      |
-
+| 2411067 | Member     | Warung rezki        | Surplus food share  | feature-surplus    | src/features/surplus      |
 
 ## Features
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 |---------|----------------------------------|----------------|----------------|------------------|
 | Favourites | Students reorder their usual items quickly | /favourites, heart on menu items | users/{uid}/favourites | to be decided in Week 12 |
-| Ratings and reviews | Students can't tell which stall is good | to be filled by 2416969 | reviews | to be filled by 2416969 |
+| Ratings and reviews | Students can't tell which stall is good | /vendor/:id (Ratings section under the menu) | reviews/{shopId_uid} | to be decided in Week 12 |
 | Surplus food share | Food left at closing time is wasted | to be filled by 2411067 | surplus | to be filled by 2411067 |
 
 ## Run it

@@ -3,6 +3,7 @@ import { useVendors } from '../hooks/useVendors.js'
 import { useMenu } from '../hooks/useMenu.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import RatingsSection from '../features/ratings/RatingsSection.jsx' // Ratings · 2416969
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
@@ -29,6 +30,7 @@ function VendorPage() {
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
       <MenuList items={menu} vendor={vendor} />
+      <RatingsSection vendor={vendor} />{/* Ratings · 2416969 */}
     </section>
   )
 }
