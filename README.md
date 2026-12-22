@@ -7,7 +7,7 @@ Live: https://s3-team-kopikita.web.app
 |---------|------------|---------------------|---------------------|--------------------|---------------------------|
 | 2415455 | Setup lead | Aizen               | Favourites          | feature-favourites | src/features/favourites   |
 | 2416969 | Member     | Kedai Ayam Gunting  | Ratings and reviews | feature-ratings    | src/features/ratings      |
-| 2411067 | Member     | Warung rezki        | Surplus food share  | feature-surplus    | src/features/surplus      |
+| 2411067 | Member     | Bab Al-Yaman        | Surplus food share  | feature-surplus    | src/features/surplus      |
 
 ## Features
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
