@@ -92,5 +92,34 @@ service cloud.firestore {
       allow update: if signedIn() && resource.data.studentUid == request.auth.uid && validReview();
       allow delete: if signedIn() && resource.data.studentUid == request.auth.uid;
     }
+
+    // ── Feature: Surplus food share · owner 2411067 ──
+    // surplus/{postId}: any signed-in user reads. Only the shop's owner posts or deletes for that shop.
+    // A student claims an available post by changing only status and claimedBy (to their own uid).
+    match /surplus/{postId} {
+      function validPost() {
+        let p = request.resource.data;
+        return p.keys().hasOnly(['vendorId', 'vendorName', 'itemName', 'price', 'pickupBy', 'status', 'claimedBy', 'createdAt'])
+          && p.vendorId is string
+          && exists(/databases/$(database)/documents/vendors/$(p.vendorId))
+          && shopOwner(p.vendorId) == request.auth.uid
+          && p.vendorName is string && p.vendorName.size() <= 80
+          && p.itemName is string && p.itemName.size() >= 1 && p.itemName.size() <= 60
+          && p.price is number && p.price >= 0
+          && p.pickupBy is string && p.pickupBy.size() >= 1 && p.pickupBy.size() <= 30
+          && p.status == 'available'
+          && p.claimedBy == null
+          && p.createdAt == request.time;
+      }
+      allow read: if signedIn();
+      allow create: if isVendor() && validPost();
+      allow update: if signedIn()
+        && resource.data.status == 'available'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'claimedBy'])
+        && request.resource.data.status == 'claimed'
+        && request.resource.data.claimedBy == request.auth.uid
+        && shopOwner(resource.data.vendorId) != request.auth.uid;
+      allow delete: if isVendor() && shopOwner(resource.data.vendorId) == request.auth.uid;
+    }
   }
 }

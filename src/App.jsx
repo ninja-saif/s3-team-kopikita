@@ -13,6 +13,7 @@ import SeedPage from './pages/SeedPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import SurplusPage from './features/surplus/SurplusPage.jsx' // Surplus · 2411067
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
                 {/* Vendors/admins only (the page checks the role) */}
                 <Route path="seed" element={<SeedPage />} />
                 <Route path="favourites" element={<FavouritesPage />} />{/* Favourites · 2415455 */}
+                <Route path="surplus" element={<SurplusPage />} />{/* Surplus · 2411067 */}
               </Route>
               <Route path="*" element={<NotFoundPage />} />
             </Route>
