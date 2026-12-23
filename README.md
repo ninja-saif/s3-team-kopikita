@@ -14,7 +14,7 @@ Live: https://s3-team-kopikita.web.app
 |---------|----------------------------------|----------------|----------------|------------------|
 | Favourites | Students reorder their usual items quickly | /favourites, heart on menu items | users/{uid}/favourites | to be decided in Week 12 |
 | Ratings and reviews | Students can't tell which stall is good | /vendor/:id (Ratings section under the menu) | reviews/{shopId_uid} | to be decided in Week 12 |
-| Surplus food share | Food left at closing time is wasted | to be filled by 2411067 | surplus | to be filled by 2411067 |
+| Surplus food share | Food left at closing time is wasted | /surplus (vendor form + claim list) | surplus | to be decided in Week 12 |
 
 ## Run it
 1. git clone https://github.com/ninja-saif/s3-team-kopikita.git && cd s3-team-kopikita
