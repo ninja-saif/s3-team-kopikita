@@ -1,4 +1,4 @@
-# s3-team-kopikita · Section 3 · Group <n>
+# Section 3 · Group <s3-team-kopikita>
 KopiKita (CampusEats for IIUM): one app, every member's shop.
 Live: https://s3-team-kopikita.web.app
 
@@ -26,11 +26,11 @@ Live: https://s3-team-kopikita.web.app
 Branch shop-<matric>, add your shop and menu to public/api/vendors.json (every id starts with your matric), open a pull request. After it is merged the Setup lead seeds it at /seed.
 
 ## Test accounts (for the demo; passwords shared privately)
-| Role    | Email                  |
-|---------|------------------------|
-| Admin   | <fill in>              |
-| Vendor  | <fill in, one per member> |
-| Student | <fill in>              |
+| Role    | Email                                                    |
+|---------|----------------------------------------------------------|
+| Admin   | testacc@gmail.com                                        |
+| Vendor  | aizenowner@gmail.com (Aizen). Other vendor accounts are shared privately with the lecturer |
+| Student | guestaccsaif@gmail.com                                   |
 
 ## Tech
 React 19 + Vite · React Router · Context API · Firebase Auth, Firestore, Hosting · vite-plugin-pwa (Workbox, from v1.1)
