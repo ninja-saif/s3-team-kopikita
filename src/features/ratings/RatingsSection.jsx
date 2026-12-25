@@ -18,7 +18,6 @@ function RatingsSection({ vendor }) {
 
   const myReview = user ? reviews.find((r) => r.studentUid === user.uid) : undefined
   const { busy, message, setMessage, send } = useSendReview(user, myReview)
-  const offline = fromCache && !navigator.onLine // showing the copy Firestore keeps on this device
   const isOwner = user && vendor.ownerUid === user.uid // a vendor can't review their own shop
 
   // Which box to show depends on who is looking.
@@ -42,11 +41,12 @@ function RatingsSection({ vendor }) {
       <h3 className="section-title">Ratings and reviews</h3>
       {error && <p className="field-error" role="alert">Could not load reviews: {error}</p>}
 
-      {offline && <p className="muted small" role="status">You are offline. Showing the reviews saved on this device.</p>}
+      {/* fromCache: this is the copy Firestore keeps on this device, not the server's answer yet */}
+      {fromCache && count > 0 && <p className="cache-note">Saved copy from your last visit.</p>}
 
       <p className="rating-summary">
         {count === 0 ? (
-          <span className="muted">{offline ? 'No reviews saved on this device for this shop.' : 'No ratings yet. Be the first!'}</span>
+          <span className="muted">{fromCache ? 'No reviews saved on this device for this shop.' : 'No ratings yet. Be the first!'}</span>
         ) : (
           <>
             <Stars value={average} /> <strong>{average.toFixed(1)}</strong>
@@ -64,9 +64,10 @@ function RatingsSection({ vendor }) {
           <li key={r.id} className="card review">
             <p>
               <Stars value={r.rating} /> <strong>{r.studentName}</strong>
-              <span className="muted small"> · {r.createdAt.toDate().toLocaleDateString()}{r.pending && ' · waiting to sync'}</span>
+              <span className="muted small"> · {r.createdAt.toDate().toLocaleDateString()}</span>
             </p>
             {r.text && <p>{r.text}</p>}
+            {r.pending && <small className="pending-note">Waiting to send</small>}
           </li>
         ))}
       </ul>

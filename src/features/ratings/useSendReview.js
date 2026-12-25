@@ -2,7 +2,7 @@
 // Owner: 2416969
 import { useEffect, useRef, useState } from 'react'
 
-const WAIT = 4000 // ms to wait for the server before we say "it will sync later"
+const WAIT = 4000 // ms to wait for the server before we say "it will be sent later"
 
 // Custom hook: sends one review write (save or delete) and keeps the message for the student.
 // Firestore puts the change on this device first, but its promise only finishes when the server
@@ -11,7 +11,7 @@ export function useSendReview(user, myReview) {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const sentHere = useRef(false) // true after a save or delete since this page was opened
-  const waiting = useRef(null) // my review, if it was still not synced when the page was opened
+  const waiting = useRef(null) // my review, if it was still not sent when the page was opened
 
   // Returns true if the server accepted the write, false if it refused.
   async function send(write, doneText, laterText) {
@@ -47,7 +47,7 @@ export function useSendReview(user, myReview) {
       const old = waiting.current
       waiting.current = null
       const same = myReview?.rating === old.rating && myReview?.text === old.text
-      setMessage(same ? 'Your review is synced. Thank you!' : 'The server refused your offline review, so it was undone.')
+      setMessage(same ? 'Your review was sent. Thank you!' : 'The server refused your offline review, so it was undone.')
     }
   }, [user, myReview])
 

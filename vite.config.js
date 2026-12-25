@@ -28,7 +28,7 @@ export default defineConfig({
       workbox: {
         // App shell is precached (js, css, html, icons). Offline page loads use this.
         navigateFallback: '/index.html',
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,json}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
         // Each member adds ONE route below, with the comment line above it.
         // Firestore data itself is cached by the SDK (persistentLocalCache in src/firebase.js).
         runtimeCaching: [
@@ -40,9 +40,13 @@ export default defineConfig({
             options: { cacheName: 'favourites-api', expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 7 } },
           },
           // ── Feature: Ratings · owner 2416969 ──
-          // No route on purpose. Ratings only talks to Firestore (a live POST/streaming connection
-          // that Workbox can't cache), and its page files are already precached above.
-          // Offline reviews come from persistentLocalCache. See src/features/ratings/README.md.
+          // Quick tags for the review form. Show the saved copy at once and update it in the
+          // background, so a new tag shows on the next visit. Reviews themselves are in Firestore's cache.
+          {
+            urlPattern: ({ url }) => url.pathname === '/data/ratings.json',
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'ratings-data' },
+          },
           // ── Feature: Surplus · owner 2411067 ── (Shin adds his route here)
         ],
       },
