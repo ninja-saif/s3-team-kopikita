@@ -18,7 +18,6 @@ function Header() {
       <nav className="nav">
         <NavLink to="/" end>Vendors</NavLink>
         <NavLink to="/orders">My Orders</NavLink>
-        {user && <NavLink to="/favourites">Favourites</NavLink>}{/* Favourites · 2415455 */}
         {user && <NavLink to="/surplus">Surplus</NavLink>}{/* Surplus · 2411067 */}
         {role === 'admin' && <NavLink to="/seed">Admin</NavLink>}
         <NavLink to="/cart" className="cart">
