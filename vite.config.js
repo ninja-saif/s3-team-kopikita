@@ -39,7 +39,10 @@ export default defineConfig({
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'favourites-api', expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 7 } },
           },
-          // ── Feature: Ratings · owner 2416969 ── (Fawwaz adds his route here)
+          // ── Feature: Ratings · owner 2416969 ──
+          // No route on purpose. Ratings only talks to Firestore (a live POST/streaming connection
+          // that Workbox can't cache), and its page files are already precached above.
+          // Offline reviews come from persistentLocalCache. See src/features/ratings/README.md.
           // ── Feature: Surplus · owner 2411067 ── (Shin adds his route here)
         ],
       },

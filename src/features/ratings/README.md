@@ -9,9 +9,12 @@ Students give a shop 1–5 stars and a short review. Everyone sees the average a
 | Screen | `RatingsSection.jsx` (on `VendorPage`), `ReviewForm.jsx`, `Stars.jsx` |
 | Data | `reviews/{vendorId}_{uid}`: vendorId, studentUid, studentName, rating (1–5), text (≤ 300), createdAt (server time). Live list from `useReviews.js` (onSnapshot). |
 | Rule | `firestore.rules`, block `// ── Feature: Ratings · owner 2416969 ──` (uses `shopOwner()`) |
-| Offline | v1.1, see TODO below |
+| Offline | Firestore's offline cache (`persistentLocalCache`) keeps the reviews on the device. `useSendReview.js` handles a save or delete with no connection |
 
 Who sees what: guests see reviews and a "Log in" link; a signed-in student sees the form (or "Edit your review"); the shop's own vendor sees reviews but no form.
 
-## TODO (Week 12, v1.1): offline
-Add a Workbox runtime route so a vendor page and its reviews still show offline (e.g. NetworkFirst for the app shell), and turn on Firestore's offline cache (`persistentLocalCache`) so the last loaded reviews show and a review saved offline is sent when the phone is back online.
+## Offline (v1.1)
+- **Page files:** precached by the service worker, so the shop page opens with no network.
+- **Reviews:** Firestore keeps the last loaded reviews in IndexedDB, so they still show after an offline refresh.
+- **Save, edit or delete offline:** the change shows straight away with "waiting to sync" (a deleted review just disappears) and Firestore sends it when the phone is back online. If the rules refuse it, the change is undone and a message says so.
+- **Workbox route:** none. Ratings only talks to Firestore, and Workbox can't cache that live connection (see the note in `vite.config.js`).

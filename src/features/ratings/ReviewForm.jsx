@@ -10,47 +10,39 @@ export const MAX_TEXT = 300 // same limit as firestore.rules
 // The signed-in student's own review of one shop. myReview is their saved review (or undefined).
 // Document id = vendorId_uid, so each student has at most ONE review per shop:
 // saving again overwrites it (an edit) instead of adding a second one.
-function ReviewForm({ vendor, user, myReview }) {
+// busy, send and setMessage come from useSendReview.js.
+function ReviewForm({ vendor, user, myReview, busy, send, setMessage }) {
   const [rating, setRating] = useState(myReview?.rating ?? 0)
   const [text, setText] = useState(myReview?.text ?? '')
-  const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState('')
 
   const ref = doc(db, 'reviews', `${vendor.id}_${user.uid}`)
 
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault()
     if (rating < 1) return setMessage('Pick 1 to 5 stars first.')
-    setBusy(true)
-    setMessage('')
-    try {
-      await setDoc(ref, {
-        vendorId: vendor.id,
-        studentUid: user.uid,
-        studentName: (user.displayName || 'Student').slice(0, 40),
-        rating,
-        text: text.trim(),
-        createdAt: serverTimestamp(),
-      })
-      setMessage('Saved. Thank you!')
-    } catch (err) {
-      setMessage(`Could not save: ${err.message}`)
-    } finally {
-      setBusy(false)
-    }
+    const write = setDoc(ref, {
+      vendorId: vendor.id,
+      studentUid: user.uid,
+      studentName: (user.displayName || 'Student').slice(0, 40),
+      rating,
+      text: text.trim(),
+      createdAt: serverTimestamp(),
+    })
+    send(write, 'Saved. Thank you!', 'No connection. Your review is kept on this device and will sync when you are back online.')
   }
 
   async function handleDelete() {
-    setBusy(true)
-    try {
-      await deleteDoc(ref)
-      setRating(0)
-      setText('')
-      setMessage('Your review was deleted.')
-    } catch (err) {
-      setMessage(`Could not delete: ${err.message}`)
-    } finally {
-      setBusy(false)
+    const old = { rating: myReview.rating, text: myReview.text }
+    setRating(0)
+    setText('')
+    const ok = await send(
+      deleteDoc(ref),
+      'Your review was deleted.',
+      'No connection. Your review is deleted on this device and the delete will sync when you are back online.',
+    )
+    if (!ok) {
+      setRating(old.rating)
+      setText(old.text)
     }
   }
 
@@ -68,7 +60,6 @@ function ReviewForm({ vendor, user, myReview }) {
         placeholder="What did you order? How was it?"
       />
       <p className="muted small">{text.length}/{MAX_TEXT}</p>
-      {message && <p className="muted" role="status">{message}</p>}
       <div className="review-actions">
         <button type="submit" className="btn" disabled={busy}>{busy ? 'Saving…' : 'Save review'}</button>
         {myReview && (

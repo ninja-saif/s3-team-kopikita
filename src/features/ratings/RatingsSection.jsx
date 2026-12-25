@@ -3,6 +3,7 @@
 import { Link, useLocation } from 'react-router'
 import { useAuth } from '../../hooks/useAuth.js'
 import { useReviews } from './useReviews.js'
+import { useSendReview } from './useSendReview.js'
 import Stars from './Stars.jsx'
 import ReviewForm from './ReviewForm.jsx'
 import './ratings.css'
@@ -13,9 +14,11 @@ const RECENT = 5 // how many recent reviews to show
 function RatingsSection({ vendor }) {
   const { user } = useAuth()
   const location = useLocation()
-  const { reviews, average, count, loading, error } = useReviews(vendor.id)
+  const { reviews, average, count, loading, error, fromCache } = useReviews(vendor.id)
 
   const myReview = user ? reviews.find((r) => r.studentUid === user.uid) : undefined
+  const { busy, message, setMessage, send } = useSendReview(user, myReview)
+  const offline = fromCache && !navigator.onLine // showing the copy Firestore keeps on this device
   const isOwner = user && vendor.ownerUid === user.uid // a vendor can't review their own shop
 
   // Which box to show depends on who is looking.
@@ -29,7 +32,9 @@ function RatingsSection({ vendor }) {
   } else if (isOwner) {
     formArea = <p className="muted">This is your shop, so you can't review it.</p>
   } else if (!loading) {
-    formArea = <ReviewForm vendor={vendor} user={user} myReview={myReview} />
+    formArea = (
+      <ReviewForm vendor={vendor} user={user} myReview={myReview} busy={busy} send={send} setMessage={setMessage} />
+    )
   }
 
   return (
@@ -37,9 +42,11 @@ function RatingsSection({ vendor }) {
       <h3 className="section-title">Ratings and reviews</h3>
       {error && <p className="field-error" role="alert">Could not load reviews: {error}</p>}
 
+      {offline && <p className="muted small" role="status">You are offline. Showing the reviews saved on this device.</p>}
+
       <p className="rating-summary">
         {count === 0 ? (
-          <span className="muted">No ratings yet. Be the first!</span>
+          <span className="muted">{offline ? 'No reviews saved on this device for this shop.' : 'No ratings yet. Be the first!'}</span>
         ) : (
           <>
             <Stars value={average} /> <strong>{average.toFixed(1)}</strong>
@@ -49,13 +56,15 @@ function RatingsSection({ vendor }) {
       </p>
 
       {formArea}
+      {/* Kept outside the form, so it still shows if the form goes away */}
+      {message && <p className="muted" role="status">{message}</p>}
 
       <ul className="review-list">
         {reviews.slice(0, RECENT).map((r) => (
           <li key={r.id} className="card review">
             <p>
               <Stars value={r.rating} /> <strong>{r.studentName}</strong>
-              <span className="muted small"> · {r.createdAt.toDate().toLocaleDateString()}</span>
+              <span className="muted small"> · {r.createdAt.toDate().toLocaleDateString()}{r.pending && ' · waiting to sync'}</span>
             </p>
             {r.text && <p>{r.text}</p>}
           </li>
