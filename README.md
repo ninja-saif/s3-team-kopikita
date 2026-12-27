@@ -13,8 +13,14 @@ Live: https://s3-team-kopikita.web.app
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 |---------|----------------------------------|----------------|----------------|------------------|
 | Favourites | Students reorder their usual items quickly | /favourites, heart on menu items | users/{uid}/favourites | to be decided in Week 12 |
-| Ratings and reviews | Students can't tell which stall is good | /vendor/:id (Ratings section under the menu) | reviews/{shopId_uid} | to be decided in Week 12 |
+| Ratings and reviews | Students can't tell which stall is good | /vendor/:id (Ratings section under the menu) | reviews/{shopId_uid} | Quick tags: StaleWhileRevalidate. Reviews: Firestore cache, offline changes sent later |
 | Surplus food share | Food left at closing time is wasted | /surplus (vendor form + claim list) | surplus | to be decided in Week 12 |
+
+## Offline behaviour (v1.1)
+| What | Handled by | Strategy / behaviour | Owner |
+|---|---|---|---|
+| Ratings tags | ratings-data | StaleWhileRevalidate | 2416969 |
+| Ratings screen | Firestore cache | Saved copy, reviews queued | 2416969 |
 
 ## Run it
 1. git clone https://github.com/ninja-saif/s3-team-kopikita.git && cd s3-team-kopikita
