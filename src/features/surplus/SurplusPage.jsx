@@ -125,7 +125,7 @@ function SurplusPage() {
 
           <label>
             Price (RM, 0 for free)
-            <input type="number" min="0" step="0.5" value={price} onChange={(e) => setPrice(e.target.value)} />
+            <input type="number" min="0" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} />
           </label>
           <div className="surplus-quick">
             <button type="button" className="btn" onClick={() => setPrice('0')}>
