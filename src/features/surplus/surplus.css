@@ -8,3 +8,6 @@
 .surplus-form h3 { margin: 0; }
 .surplus-form label { display: grid; gap: 0.25rem; }
 .surplus-message { color: #b3261e; margin: 0.75rem 0; }
+.surplus-quick { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.surplus-quick .btn { margin-top: 0; }
+.surplus-form select { padding: 0.5rem; }
