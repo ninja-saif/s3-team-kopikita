@@ -47,7 +47,14 @@ export default defineConfig({
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'ratings-data' },
           },
-          // ── Feature: Surplus · owner 2411067 ── (Shin adds his route here)
+                  // ── Feature: Surplus · owner 2411067 ──
+          // Pickup time presets for the vendor form. Show the saved copy at once and update it in the
+          // background. The surplus posts themselves are in Firestore's cache.
+          {
+            urlPattern: ({ url }) => url.pathname === '/data/surplus-presets.json',
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'surplus-presets' },
+          },
         ],
       },
     }),

@@ -1,6 +1,6 @@
 // Feature: Surplus food share
 // Owner: 2411067
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '../../hooks/useAuth.js'
 import { Loading, ErrorMessage } from '../../components/Status.jsx'
@@ -10,8 +10,10 @@ import { useSurplusPosts } from './useSurplusPosts.js'
 import { addPost, claimPost, removePost } from './surplusActions.js'
 import './surplus.css'
 
-// Quick pickup times for the dropdown. "Other" lets the vendor type their own.
-const PICKUP_PRESETS = ['9:00 pm', '9:30 pm', '10:00 pm', '10:30 pm', '11:00 pm', 'Before closing']
+// Built-in pickup times. Used until /data/surplus-presets.json loads, and if it cannot load at all.
+const DEFAULT_PICKUP_TIMES = ['9:00 pm', '9:30 pm', '10:00 pm', '10:30 pm', '11:00 pm', 'Before closing']
+
+const OFFLINE_MESSAGE = 'You are offline. Posting, claiming and removing need a connection.'
 
 // Vendors post leftover food near closing time; students claim it before it is wasted.
 function SurplusPage() {
@@ -26,8 +28,22 @@ function SurplusPage() {
   const [price, setPrice] = useState('0')
   const [pickupChoice, setPickupChoice] = useState('')
   const [otherPickup, setOtherPickup] = useState('')
+  const [pickupTimes, setPickupTimes] = useState(DEFAULT_PICKUP_TIMES)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
+
+  // Load the pickup presets. The service worker caches this file (surplus-presets route in
+  // vite.config.js), so it still loads offline. If it fails, the built-in list stays.
+  useEffect(() => {
+    fetch('/data/surplus-presets.json')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data.pickupTimes) && data.pickupTimes.length > 0) {
+          setPickupTimes(data.pickupTimes)
+        }
+      })
+      .catch(() => {})
+  }, [])
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
@@ -53,6 +69,11 @@ function SurplusPage() {
 
   async function handlePost(event) {
     event.preventDefault()
+    // Offline writes would wait for a connection and leave the button stuck, so stop early.
+    if (!navigator.onLine) {
+      setMessage(OFFLINE_MESSAGE)
+      return
+    }
     const cost = Number(price)
     if (!itemName || !pickupBy || Number.isNaN(cost) || cost < 0) {
       setMessage('Pick an item, a price of 0 or more, and a pickup time.')
@@ -76,6 +97,10 @@ function SurplusPage() {
   }
 
   async function handleClaim(post) {
+    if (!navigator.onLine) {
+      setMessage(OFFLINE_MESSAGE)
+      return
+    }
     setMessage('')
     try {
       await claimPost(post.id, user.uid)
@@ -86,6 +111,10 @@ function SurplusPage() {
   }
 
   async function handleRemove(post) {
+    if (!navigator.onLine) {
+      setMessage(OFFLINE_MESSAGE)
+      return
+    }
     setMessage('')
     try {
       await removePost(post.id)
@@ -153,7 +182,7 @@ function SurplusPage() {
             Pick up by
             <select value={pickupChoice} onChange={(e) => setPickupChoice(e.target.value)}>
               <option value="">Choose a time...</option>
-              {PICKUP_PRESETS.map((t) => (
+              {pickupTimes.map((t) => (
                 <option key={t} value={t}>
                   {t}
                 </option>
