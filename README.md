@@ -1,4 +1,4 @@
-# Section 3 · Group XX
+# Section 3 · Group 04
 KopiKita (CampusEats for IIUM): one app, every member's shop.
 Live: https://s3-team-kopikita.web.app
 
