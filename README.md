@@ -1,4 +1,4 @@
-# Section 3 · Group <s3-team-kopikita>
+# Section 3 · Group 04
 KopiKita (CampusEats for IIUM): one app, every member's shop.
 Live: https://s3-team-kopikita.web.app
 
@@ -12,13 +12,15 @@ Live: https://s3-team-kopikita.web.app
 ## Features
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 |---------|----------------------------------|----------------|----------------|------------------|
-| Favourites | Students reorder their usual items quickly | /favourites, heart on menu items | users/{uid}/favourites | to be decided in Week 12 |
+| Favourites | Students reorder their usual items quickly | /favourites, heart on menu items | users/{uid}/favourites | Firestore cache (persistentLocalCache) + favourites-api route (StaleWhileRevalidate) |
 | Ratings and reviews | Students can't tell which stall is good | /vendor/:id (Ratings section under the menu) | reviews/{shopId_uid} | Quick tags: StaleWhileRevalidate. Reviews: Firestore cache, offline changes sent later |
 | Surplus food share | Food left at closing time is wasted | /surplus (vendor form + claim list) | surplus | Posts and menu: Firestore cache. Pickup presets: StaleWhileRevalidate. Posting and claiming need a connection |
 
 ## Offline behaviour (v1.1)
 | What | Handled by | Strategy / behaviour | Owner |
 |---|---|---|---|
+| Favourites list | Firestore cache | Saved copy shows offline | 2415455 |
+| Shop/menu fallback data | favourites-api | StaleWhileRevalidate | 2415455 |
 | Ratings tags | ratings-data | StaleWhileRevalidate | 2416969 |
 | Ratings screen | Firestore cache | Saved copy, reviews queued | 2416969 |
 | Surplus pickup presets | surplus-presets | StaleWhileRevalidate | 2411067 |
@@ -44,8 +46,8 @@ Branch shop-<matric>, add your shop and menu to public/api/vendors.json (every i
 React 19 + Vite · React Router · Context API · Firebase Auth, Firestore, Hosting · vite-plugin-pwa (Workbox, from v1.1)
 
 ## Releases
-- v1.0 (13 Dec): every shop + every feature (screen, data, rule)
-- v1.1 (27 Dec): installable, every feature works offline
+- v1.0: every shop + every feature (screen, data, rule)
+- v1.1: installable, every feature works offline
 
 ## AI use
 See AI_USAGE.md (each member logs their own entries under their matric).
