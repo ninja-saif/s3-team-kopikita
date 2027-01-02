@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
 import { authErrorMessage } from '../authErrors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 function LoginPage() {
   const { login, loginWithGoogle } = useAuth()
   const navigate = useNavigate()
+  const online = useOnlineStatus()
   const location = useLocation()
   const goTo = location.state?.from ?? '/'
 
@@ -47,8 +49,9 @@ function LoginPage() {
         <label htmlFor="password">Password</label>
         <input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         {error && <p className="field-error" role="alert">{error}</p>}
-        <button type="submit" className="btn" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
-        <button type="button" className="btn btn-outline" onClick={handleGoogle}>Continue with Google</button>
+        {!online && <p className="field-error">You need a connection to log in.</p>}
+        <button type="submit" className="btn" disabled={busy || !online}>{busy ? 'Logging in…' : 'Log in'}</button>
+        <button type="button" className="btn btn-outline" onClick={handleGoogle} disabled={!online}>Continue with Google</button>
         <p className="muted">No account? <Link to="/register" state={location.state}>Register</Link></p>
       </form>
     </section>

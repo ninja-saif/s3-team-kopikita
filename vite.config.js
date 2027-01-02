@@ -9,13 +9,13 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'KopiKita',
+        name: 'KopiKita · s3-team-kopikita',
         short_name: 'KopiKita',
         description: 'Campus food ordering for IIUM Mahallah cafes',
-        theme_color: '#7a4a21',
-        background_color: '#ffffff',
+        theme_color: '#00685e',
+        background_color: '#f7f8fa',
         display: 'standalone',
         start_url: '/',
         scope: '/',
@@ -28,10 +28,22 @@ export default defineConfig({
       workbox: {
         // App shell is precached (js, css, html, icons). Offline page loads use this.
         navigateFallback: '/index.html',
+        // Google sign-in lives under /__/auth/ and needs the network: never answer it with index.html
+        navigateFallbackDenylist: [/^\/__\//],
         globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
         // Each member adds ONE route below, with the comment line above it.
         // Firestore data itself is cached by the SDK (persistentLocalCache in src/firebase.js).
         runtimeCaching: [
+          // ── App: menu photos (links to other sites) · Setup lead 2415455 ──
+          {
+            urlPattern: ({ request }) => request.destination === 'image',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'menu-images',
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           // ── Feature: Favourites · owner 2415455 ──
           // Shop/menu fallback data used by the Favourites page and shop pages.
           {
