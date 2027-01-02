@@ -107,3 +107,7 @@ a.card:hover { border-color: var(--green-light); }
 .btn-outline { background: #fff; color: var(--green); border: 1px solid var(--green); margin-top: 0.5rem; }
 .user-name { opacity: 0.9; font-size: 0.9rem; }
 .nav { align-items: center; }
+
+/* Group project v1.1: offline banner */
+.offline-banner { margin: 0; padding: 0.6rem 1.5rem; background: #fff7e0;
+  color: #5c4300; border-bottom: 1px solid #e0a800; font-size: 0.9rem; }
