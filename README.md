@@ -12,7 +12,7 @@ Live: https://s3-team-kopikita.web.app
 ## Features
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 |---------|----------------------------------|----------------|----------------|------------------|
-| Favourites | Students reorder their usual items quickly | /favourites, heart on menu items | users/{uid}/favourites | Firestore cache (persistentLocalCache) + favourites-api route (StaleWhileRevalidate) |
+| Favourites | Students reorder their usual items quickly | /favourites, heart on menu items | users/{uid}/favourites | Firestore offline cache (persistentLocalCache). Seed file /api/vendors.json also cached by favourites-api route |
 | Ratings and reviews | Students can't tell which stall is good | /vendor/:id (Ratings section under the menu) | reviews/{shopId_uid} | Quick tags: StaleWhileRevalidate. Reviews: Firestore cache, offline changes sent later |
 | Surplus food share | Food left at closing time is wasted | /surplus (vendor form + claim list) | surplus | Posts and menu: Firestore cache. Pickup presets: StaleWhileRevalidate. Posting and claiming need a connection |
 
@@ -20,7 +20,7 @@ Live: https://s3-team-kopikita.web.app
 | What | Handled by | Strategy / behaviour | Owner |
 |---|---|---|---|
 | Favourites list | Firestore cache | Saved copy shows offline | 2415455 |
-| Shop/menu fallback data | favourites-api | StaleWhileRevalidate | 2415455 |
+| Seed data file (/api/vendors.json) | favourites-api | StaleWhileRevalidate (used by the admin seed page) | 2415455 |
 | Ratings tags | ratings-data | StaleWhileRevalidate | 2416969 |
 | Ratings screen | Firestore cache | Saved copy, reviews queued | 2416969 |
 | Surplus pickup presets | surplus-presets | StaleWhileRevalidate | 2411067 |
